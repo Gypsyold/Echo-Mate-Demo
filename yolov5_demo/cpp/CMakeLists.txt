@@ -40,6 +40,7 @@ include_directories(${OpenCV_INCLUDE_DIRS} )
 add_library(yoloCameraCore STATIC
     postprocess.cc
     AIcamera_c_interface.cc
+    camera_capture.cpp
     ${rknpu2_yolov5_file}
 )
 

@@ -44,6 +44,7 @@ LV_FONT_DECLARE(ui_font_heiti22);
 LV_FONT_DECLARE(ui_font_heiti24);
 LV_FONT_DECLARE(ui_font_shuhei22);
 LV_FONT_DECLARE(ui_font_NuberBig90);
+LV_FONT_DECLARE(ui_font_sysmonitor36);
 
 // ui apps data
 typedef lv_lib_pm_page_t ui_app_data_t;

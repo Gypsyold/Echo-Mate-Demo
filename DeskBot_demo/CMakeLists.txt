@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Option to choose target architecture
-option(TARGET_ARM "Build for ARM architecture" OFF)
+option(TARGET_ARM "Build for ARM architecture" ON)
 
 # If building for ARM, set the toolchain file before anything else
 if(TARGET_ARM)
@@ -16,14 +16,16 @@ endif()
 
 if(TARGET_ARM)
     # 设置交叉编译环境下 pkg-config 使用的路径
+    # 设定pkg-config去寻找在指定的 sysroot 路径中查找 .pc 文件
     set(ENV{PKG_CONFIG_PATH} "${CMAKE_SYSROOT}/usr/lib/pkgconfig")
+    # pkg-config是查询已安装库的编译和链接参数的工具
 endif()
 
 project(DeskBot)
 
 set(CMAKE_C_STANDARD 99)#C99 # lvgl officially support C99 and above
 set(CMAKE_CXX_STANDARD 17)#C17
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON) #  ON代表 强制要求编译器必须支持 C++17
 
 set(OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 
@@ -40,9 +42,11 @@ target_include_directories(lvgl PUBLIC ${PROJECT_SOURCE_DIR}/conf)
 set(MAIN_SOURCES main.c)
 
 # 链接库
+# 生成可执行文件
 add_executable(main ${MAIN_SOURCES})
 
 # 链接自定义的文件夹库
+# 将 main 可执行文件与项目内的自定义模块链接
 target_link_libraries(
     main 
     gui_app
@@ -111,6 +115,7 @@ add_custom_command(
 if(TARGET_ARM)
     # AI (yolo) camera
     set(AI_CAMERA_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../yolov5_demo" CACHE PATH "Path to AIChat_demo Client")
+    # add_subdirectory(告诉CMake源码在哪里,告诉CMake把编译结果放哪里)
     add_subdirectory(${AI_CAMERA_PATH}/cpp ${CMAKE_BINARY_DIR}/AICamera_build)
     target_link_libraries(main yoloCameraCore)
     # 复制yolo模型文件所需

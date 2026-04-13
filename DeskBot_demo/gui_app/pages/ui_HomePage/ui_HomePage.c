@@ -2,7 +2,7 @@
 
 ///////////////////// VARIABLES ////////////////////
 
-#define _APP_CONTAINER_MAX_PAGES 2
+#define _APP_CONTAINER_MAX_PAGES 3
 
 ui_desktop_data_t ui_desktop_data = {
     .witdh = 320,
@@ -735,6 +735,102 @@ void ui_HomePage_init(void)
     lv_obj_set_style_text_font(ui_CalculatorIcon, &ui_font_iconfont48, LV_PART_MAIN | LV_STATE_DEFAULT);
     // event
     lv_obj_add_event_cb(ui_CalculatorBtn, ui_event_AppsBtn, LV_EVENT_CLICKED, "CalculatorPage");
+
+ // ========== 第三页的应用 ==========
+    // 第三页的起始 x 坐标 = 屏幕宽度 × 2 = 320 × 2 = 640
+    // 第一行 y = -45，第二行 y = 55
+    // 列间隔：15, 110, 205, 335, 430, 525 (相对于当前页的偏移)
+    
+    // 第一行第一列 - 你的 Hello World 应用
+    lv_obj_t * ui_HelloWorldBtn = lv_button_create(ui_AppIconContainer);
+    lv_obj_set_width(ui_HelloWorldBtn, 70);
+    lv_obj_set_height(ui_HelloWorldBtn, 70);
+    lv_obj_set_x(ui_HelloWorldBtn, 640 + 15);  // 640是前两页宽度，15是第一列偏移
+    lv_obj_set_y(ui_HelloWorldBtn, -45);        // 第一行
+    lv_obj_set_align(ui_HelloWorldBtn, LV_ALIGN_LEFT_MID);
+    lv_obj_add_flag(ui_HelloWorldBtn, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
+    lv_obj_remove_flag(ui_HelloWorldBtn, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(ui_HelloWorldBtn, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_HelloWorldBtn, lv_color_hex(0x4CAF50), LV_PART_MAIN | LV_STATE_DEFAULT);  // 绿色
+    lv_obj_set_style_bg_opa(ui_HelloWorldBtn, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    // 图标文字
+    lv_obj_t * ui_HelloLabel = lv_label_create(ui_HelloWorldBtn);
+    lv_obj_set_width(ui_HelloLabel, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_HelloLabel, LV_SIZE_CONTENT);
+    lv_obj_set_align(ui_HelloLabel, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_HelloLabel, "HW");  // 只显示 "HW"，不使用特殊符号
+    lv_obj_set_style_text_color(ui_HelloLabel, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_HelloLabel, &ui_font_heiti24, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    // 点击事件
+    lv_obj_add_event_cb(ui_HelloWorldBtn, ui_event_AppsBtn, LV_EVENT_CLICKED, "HelloWorldPage");    
+
+
+    // 在合适的位置添加，比如在 HelloWorld 图标后面
+
+    // ===== 系统监视器图标 =====
+    lv_obj_t * ui_SysMonitorBtn = lv_button_create(ui_AppIconContainer);
+    lv_obj_set_width(ui_SysMonitorBtn, 70);
+    lv_obj_set_height(ui_SysMonitorBtn, 70);
+    // 计算位置：假设每行4个图标，HelloWorld在第1个位置
+    // 640 + 15 + (70+15)*列号
+    lv_obj_set_x(ui_SysMonitorBtn, 640 + 110);  // 第2列
+    lv_obj_set_y(ui_SysMonitorBtn, -45);                   // 第一行
+    lv_obj_set_align(ui_SysMonitorBtn, LV_ALIGN_LEFT_MID);
+    lv_obj_add_flag(ui_SysMonitorBtn, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
+    lv_obj_remove_flag(ui_SysMonitorBtn, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(ui_SysMonitorBtn, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_SysMonitorBtn, lv_color_hex(0x2196F3), LV_PART_MAIN | LV_STATE_DEFAULT);  // 蓝色
+    lv_obj_set_style_bg_opa(ui_SysMonitorBtn, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    // 图标文字（用系统监视器的图标）
+    lv_obj_t * ui_SysLabel = lv_label_create(ui_SysMonitorBtn);
+    lv_obj_set_width(ui_SysLabel, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_SysLabel, LV_SIZE_CONTENT);
+    lv_obj_set_align(ui_SysLabel, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_SysLabel,  "");  
+    lv_obj_set_style_text_color(ui_SysLabel, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_SysLabel, &ui_font_sysmonitor36, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    // 点击事件（注意：第三个参数是页面名，要和你的页面注册名一致）
+    lv_obj_add_event_cb(ui_SysMonitorBtn, ui_event_AppsBtn, LV_EVENT_CLICKED, "SysMonitorPage");
+
+    // ========== 摄像头显示应用（第三页） ==========
+    // 第三页起始 x 坐标 = 屏幕宽度 × 2 = 640
+    // 第一行 y = -45，第二行 y = 55
+
+    // 摄像头显示应用 - 放在第三页第一行（HelloWorld 和 SysMonitor 后面）
+    lv_obj_t * ui_CameraDisplayBtn = lv_button_create(ui_AppIconContainer);
+    lv_obj_set_width(ui_CameraDisplayBtn, 70);
+    lv_obj_set_height(ui_CameraDisplayBtn, 70);
+    lv_obj_set_x(ui_CameraDisplayBtn, 640 + 205);  // 640 + 205 = 940 (第4列)
+    lv_obj_set_y(ui_CameraDisplayBtn, -45);         // 第一行
+    lv_obj_set_align(ui_CameraDisplayBtn, LV_ALIGN_LEFT_MID);
+    lv_obj_add_flag(ui_CameraDisplayBtn, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
+    lv_obj_remove_flag(ui_CameraDisplayBtn, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(ui_CameraDisplayBtn, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_CameraDisplayBtn, lv_color_hex(0x673AB7), LV_PART_MAIN | LV_STATE_DEFAULT);  // 紫色
+    lv_obj_set_style_bg_opa(ui_CameraDisplayBtn, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    // 图标文字（使用相机图标）
+    lv_obj_t * ui_CameraDisplayIcon = lv_label_create(ui_CameraDisplayBtn);
+    lv_obj_set_width(ui_CameraDisplayIcon, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_CameraDisplayIcon, LV_SIZE_CONTENT);
+    lv_obj_set_align(ui_CameraDisplayIcon, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_CameraDisplayIcon, "📷");  // 相机emoji，或者用你的iconfont
+    lv_obj_set_style_text_font(ui_CameraDisplayIcon, &ui_font_iconfont36, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_CameraDisplayIcon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+
+    // 应用名称标签
+    lv_obj_t * ui_CameraDisplayLabel = lv_label_create(ui_CameraDisplayBtn);
+    lv_label_set_text(ui_CameraDisplayLabel, "Camera");
+    lv_obj_set_style_text_font(ui_CameraDisplayLabel, &lv_font_montserrat_12, LV_PART_MAIN);
+    lv_obj_set_style_text_color(ui_CameraDisplayLabel, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_obj_align(ui_CameraDisplayLabel, LV_ALIGN_BOTTOM_MID, 0, -5);
+
+    // 点击事件
+    lv_obj_add_event_cb(ui_CameraDisplayBtn, ui_event_AppsBtn, LV_EVENT_CLICKED, "CameraDisplayPage");
 
     // timer
     ui_home_timer = lv_timer_create(ui_home_timer_cb, 5000, ui_TimeLabel);

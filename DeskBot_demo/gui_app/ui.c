@@ -10,6 +10,10 @@
 #include "./pages/ui_GameMemoryPage/ui_GameMemoryPage.h"
 #include "./pages/ui_DrawPage/ui_DrawPage.h"
 #include "./pages/ui_CalculatorPage/ui_CalculatorPage.h"
+#include "./pages/ui_HelloWorld/ui_HelloWorld.h"
+#include "./pages/ui_SysMonitorPage/ui_SysMonitorPage.h"
+#include "./pages/ui_CameraDisplayPage/ui_CameraDisplayPage.h"
+
 ///////////////////// VARIABLES ////////////////////
 
 lv_lib_pm_t page_manager;
@@ -24,7 +28,7 @@ ui_system_para_t ui_system_para;
 
 ///////////////////// all apps ////////////////////
 
-#define _APP_NUMS 11 // number of apps (including HomePage)
+#define _APP_NUMS 14 // number of apps (including HomePage)
 
 ui_app_data_t ui_apps[_APP_NUMS] = 
 {
@@ -105,7 +109,26 @@ ui_app_data_t ui_apps[_APP_NUMS] =
         .init = ui_CalculatorPage_init,
         .deinit = ui_CalculatorPage_deinit,
         .page_obj = NULL
-    }
+    },
+
+    {
+        .name = "HelloWorldPage",
+        .init = ui_HelloWorldApp_init,
+        .deinit = ui_HelloWorldApp_deinit,
+        .page_obj = NULL
+    },
+    {
+        .name = "SysMonitorPage",
+        .init = ui_SysMonitorApp_init,
+        .deinit = ui_SysMonitorApp_deinit,
+        .page_obj = NULL
+    },
+    {
+        .name = "CameraDisplayPage",
+        .init = ui_CameraDisplayPage_init,
+        .deinit = ui_CameraDisplayPage_deinit,
+        .page_obj = NULL        
+    },
 
 };
 
@@ -154,11 +177,11 @@ static void _sys_para_init(void)
         strcpy(ui_system_para.location.city, "东城区");
         strcpy(ui_system_para.location.adcode, "110101");
         strcpy(ui_system_para.gaode_api_key, "your_amap_key");
-        strcpy(ui_system_para.aichat_app_info.addr, "172.32.0.100");
-        ui_system_para.aichat_app_info.port = 8765;
+        strcpy(ui_system_para.aichat_app_info.addr, "192.168.0.39");
+        ui_system_para.aichat_app_info.port = 8000;
         strcpy(ui_system_para.aichat_app_info.token, "123456");
         strcpy(ui_system_para.aichat_app_info.device_id, "00:11:22:33:44:55");
-        strcpy(ui_system_para.aichat_app_info.aliyun_api_key, "your_aliyun_key");
+        strcpy(ui_system_para.aichat_app_info.aliyun_api_key, "sk-a60103a2ca9f442390e10c1e016f4c86");
         ui_system_para.aichat_app_info.protocol_version = 1;
         ui_system_para.aichat_app_info.sample_rate = 16000;
         ui_system_para.aichat_app_info.channels = 1;
